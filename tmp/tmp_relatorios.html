@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Relatorios Snowflake</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --gray-light: #f8f9fa;
+            --gray-medium: #e9ecef;
+            --gray-dark: #6c757d;
+        }
+        body {
+           font-family: Roobert Regular,sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        h3{
+            font-family: Roobert Regular,sans-serif;
+            font-size: 20px;
+            color: #2c3e50;
+        }
+        .tabela_container {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+        
+          .tabela_processados {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+        
+        thead {
+            background: linear-gradient(135deg, var(--primary-color), #3a506b);
+        }
+        
+        th {
+            padding: 16px 12px;
+            text-align: center;
+            color: white;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        
+        th:first-child {
+            border-top-left-radius: 10px;
+        }
+        
+        th:last-child {
+            border-top-right-radius: 10px;
+        }
+        
+        tbody tr {
+            border-bottom: 1px solid var(--gray-medium);
+            transition: background-color 0.2s;
+        }
+        
+        tbody tr:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        td {
+            padding: 14px 12px;
+            vertical-align: middle;
+            text-align: center;
+        }
+
+         .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            min-width: 70px;
+        }
+
+
+        .status-ok {
+            background-color: rgba(39, 174, 96, 0.15);
+            color: var(--success-color);
+        }
+        
+        .status-error {
+            background-color: rgba(231, 76, 60, 0.15);
+            color: var(--danger-color);
+        }
+        
+        .numeric-cell {
+            text-align: center;
+            font-family: 'Roboto Mono', monospace;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <h3>Os relatórios a seguir foram processados:</h3>
+        <div class="tabela_container">
+            <table class ="tabela_processados" >
+                <thead>
+                    <tr>
+                        <th>Relatorio</th>
+                        <th>Quantidade extraido</th>
+                        <th>Quantidade snowflake</th>
+                        <th><span>Status</span></th>
+                    </tr>
+                <thead>
+                <tbody>
+                    {{tabela_str}}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
